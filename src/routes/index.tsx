@@ -4,7 +4,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ContactSection } from "@/components/site/ContactSection";
 
 import heroImg from "@/assets/Rectangle 4.png";
-import aerialImg from "@/assets/factory-aerial.jpg";
+import aerialImg from "@/assets/image 1.png";
 import exteriorImg from "@/assets/BANGUNAN TRIMAS 4.png";
 import formalImg from "@/assets/cat-formal.jpg";
 import casualImg from "@/assets/cat-casual.jpg";
