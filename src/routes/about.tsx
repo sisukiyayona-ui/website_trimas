@@ -4,7 +4,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ContactSection } from "@/components/site/ContactSection";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import directorImg from "@/assets/president-director.jpg";
+import directorImg from "@/assets/ChatGPT Image 15 Jul 2026, 09.36.16 1.png";
 import aerialBw from "@/assets/factory-aerial-bw.jpg";
 import cert1 from "@/assets/cert-1.jpg";
 import cert2 from "@/assets/cert-2.jpg";
