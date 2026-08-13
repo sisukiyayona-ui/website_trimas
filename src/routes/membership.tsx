@@ -110,47 +110,6 @@ function Membership() {
         </button>
       </div>
 
-      {/* Social Compliance Banner
-          Figma Rectangle 65: 1196px × 159px, bg rgba(10,45,95,0.1)
-          Line 21 & 22: 4px gold vertical bars on left and right edges (rotated 90°)
-      */}
-      <div className="mx-auto max-w-[1196px] pb-20">
-        <div
-          className="relative flex flex-col items-center justify-center text-center"
-          style={{
-            width: "100%",
-            minHeight: "159px",
-            background: "rgba(10, 45, 95, 0.1)",
-            paddingLeft: "40px",
-            paddingRight: "40px",
-            paddingTop: "20px",
-            paddingBottom: "20px",
-          }}
-        >
-          {/* Line 21: left vertical gold bar — Figma: 159px height (rotated 90°), 4px border, left:123px */}
-          <div
-            className="absolute left-0 top-0 h-full w-[4px] bg-[#FFAC00]"
-            aria-hidden="true"
-          />
-
-          {/* Line 22: right vertical gold bar — Figma: 159px height (rotated 90°), 4px border, left:1318px */}
-          <div
-            className="absolute right-0 top-0 h-full w-[4px] bg-[#FFAC00]"
-            aria-hidden="true"
-          />
-
-          {/* "Social Compliance": Times New Roman 40px, #0A2D5F, centered */}
-          <h2 className="font-display font-normal text-[40px] leading-[46px] text-[#0A2D5F] text-center">
-            Social Compliance
-          </h2>
-
-          {/* Description: Poppins 400, 18px, black, centered, max-w:731px */}
-          <p className="font-sans font-normal text-[18px] leading-[27px] text-black text-center mt-4 max-w-[731px]">
-            Audited working conditions, fair wages and workplace safety programmes.
-          </p>
-        </div>
-      </div>
-
       {/* Contact Section */}
       <ContactSection />
     </div>

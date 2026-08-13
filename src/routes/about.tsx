@@ -182,7 +182,7 @@ function About() {
       </section>
 
       {/* What We Do (Figma Rectangle 44: w:1255px, h:328px, border 2px #FFAC00, rounded 8px) */}
-      <section ref={whatWeDoRef} className="mx-auto max-w-[1255px] px-4 pb-20">
+      <section ref={whatWeDoRef} className="w-full px-4 pb-20">
         <div
           className={`border-2 border-[#FFAC00] rounded-lg p-8 md:p-12 shadow-[10px_10px_20px_rgba(0,0,0,0.25),_inset_0px_4px_10px_rgba(0,0,0,0.25)] bg-white transition-all duration-1000 transform ${
             whatWeDoRevealed ? "opacity-100 scale-100" : "opacity-0 scale-95"
@@ -191,18 +191,18 @@ function About() {
           <h2 className="text-center font-display text-[45px] leading-[52px] font-bold text-[#FFAC00] mb-2 justify-center">
             What We Do
           </h2>
-          <p className="text-center font-sans font-normal text-[18px] leading-[27px] text-[#0A2D5F] max-w-2xl mx-auto mb-10">
+          <p className="text-center font-sans font-normal text-[18px] leading-[27px] text-[#0A2D5F] w-full mb-10">
             We provide comprehensive garment manufacturing services, including:
           </p>
           
-          <div className="grid gap-[16px] sm:grid-cols-2 lg:grid-cols-4 justify-items-center">
+          <div className="grid gap-[12px] grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
             {whatWeDo.map((w, index) => (
               <div
                 key={w}
-                className="bg-[#0A2D5F] border-2 border-[#FFAC00] w-[288px] h-[54px] flex items-center justify-center rounded-[6px] shadow relative overflow-hidden group cursor-pointer transition-all duration-300"
+                className="bg-[#0A2D5F] border-2 border-[#FFAC00] w-full h-[42px] flex items-center justify-center rounded-[6px] shadow relative overflow-hidden group cursor-pointer transition-all duration-300"
               >
                 <div className="absolute inset-0 bg-[#FFAC00] transform scale-x-0 origin-center transition-transform duration-300 ease-out group-hover:scale-x-100 -z-10" />
-                <span className="font-sans font-medium text-[18px] text-white group-hover:text-[#0A2D5F] transition-colors duration-300 block select-none">
+                <span className="font-sans font-medium text-[12px] leading-[18px] text-white group-hover:text-[#0A2D5F] transition-colors duration-300 block select-none text-center px-1">
                   {w}
                 </span>
               </div>
