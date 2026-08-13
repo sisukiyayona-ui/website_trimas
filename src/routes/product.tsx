@@ -3,10 +3,25 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContactSection } from "@/components/site/ContactSection";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import formalImg from "@/assets/cat-formal.jpg";
-import casualImg from "@/assets/cat-casual.jpg";
-import sportsImg from "@/assets/cat-sports.jpg";
-import uniformImg from "@/assets/cat-uniform.jpg";
+import formalMain from "@/assets/baju_formal/main.png";
+import formalThumb1 from "@/assets/baju_formal/thumb-1.png";
+import formalThumb2 from "@/assets/baju_formal/thumb-2.png";
+import formalThumb3 from "@/assets/baju_formal/thumb-3.png";
+
+import casualMain from "@/assets/baju_casual/main.png";
+import casualThumb1 from "@/assets/baju_casual/thumb-1.png";
+import casualThumb2 from "@/assets/baju_casual/thumb-2.png";
+import casualThumb3 from "@/assets/baju_casual/thumb-3.png";
+
+import sportMain from "@/assets/baju_sport/main.png";
+import sportThumb1 from "@/assets/baju_sport/thumb-1.png";
+import sportThumb2 from "@/assets/baju_sport/thumb-2.png";
+import sportThumb3 from "@/assets/baju_sport/thumb-3.png";
+
+import uniformMain from "@/assets/baju_uniform/main.png";
+import uniformThumb1 from "@/assets/baju_uniform/thumb-1.png";
+import uniformThumb2 from "@/assets/baju_uniform/thumb-2.png";
+import uniformThumb3 from "@/assets/baju_uniform/thumb-3.png";
 
 export const Route = createFileRoute("/product")({
   head: () => ({
@@ -31,6 +46,7 @@ interface ProductDetail {
   id: string;
   name: string;
   img: string;
+  thumbs: string[];
   note: string;
   spec1: string;
   spec2: string;
@@ -42,7 +58,8 @@ const products: ProductDetail[] = [
   {
     id: "FORMAL",
     name: "FORMAL BLAZER",
-    img: formalImg,
+    img: formalMain,
+    thumbs: [formalThumb1, formalThumb2, formalThumb3],
     note: "Business Apparel",
     spec1: "80% Polyester | 18% Rayon | 2% Spandex",
     spec2: "Fit : Regular Fit",
@@ -57,50 +74,53 @@ const products: ProductDetail[] = [
   },
   {
     id: "CASUAL",
-    name: "CASUAL SMART CHINOS",
-    img: casualImg,
+    name: "CASUAL OUTWEAR",
+    img: casualMain,
+    thumbs: [casualThumb1, casualThumb2, casualThumb3],
     note: "Everyday Clothing",
-    spec1: "98% Cotton | 2% Spandex Twill",
-    spec2: "Fit : Slim Fit",
-    desc: "Versatile and comfortable smart casual trousers. Crafted from premium breathable stretch cotton twill, offering flexibility for everyday work and weekend wear. Reinforced stitching ensures longevity.",
+    spec1: "60% Polyester | 40% Cotton Blend",
+    spec2: "Fit : Semi-Relaxed Fit",
+    desc: "This is a versatile dark blue overshirt, a modern blending of a shirt and a jacket (often called a 'shacket'). Crafted from a polyester and wool crêpe blend, it features a relaxed, oversized silhouette with multiple functional pockets and distinctive utilitarian details, perfect for layering.",
     characteristics: [
-      "Breathable Cotton",
-      "Comfort Stretch",
-      "Color Fastness",
-      "Easy Care",
-      "Double-Stitched Pockets",
+      "Premium Fabric",
+      "Wrinkle Resistant",
+      "Durable",
+      "Soft Touch",
+      "Neat Stitching",
     ],
   },
   {
     id: "SPORT",
-    name: "PERFORMANCE ACTIVEWEAR",
-    img: sportsImg,
+    name: "PERFORMANCE HALF-ZIP",
+    img: sportMain,
+    thumbs: [sportThumb1, sportThumb2, sportThumb3],
     note: "Active Apparel",
-    spec1: "100% Recycled Polyester",
-    spec2: "Fit : Athletic Fit",
-    desc: "Lightweight, high-performance athletic apparel engineered for maximum ventilation. Features advanced moisture-wicking technology and anti-odor treatment, perfect for active team sports and training.",
+    spec1: "92% Polyester | 8% Spandex",
+    spec2: "Fit : Regular Fit",
+    desc: "A versatile, athletic-inspired layering piece designed for effortless style and all-day comfort. Crafted with a technical performance fabric blend, this classic pullover is perfect for dynamic activities, corporate leisure wear, and versatile everyday use. Its clean, functional design makes it ideal for custom embroidery and OEM/ODM manufacturing.",
     characteristics: [
-      "Moisture Wicking",
-      "Ultra Lightweight",
-      "Anti-Odor Tech",
-      "Quick Dry",
-      "Flatlock Seams",
+      "Premium Fabric",
+      "Wrinkle Resistant",
+      "Durable",
+      "Soft Touch",
+      "Neat Stitching",
     ],
   },
   {
     id: "UNIFORM",
-    name: "PREMIUM CORPORATE WORKWEAR",
-    img: uniformImg,
+    name: "FORMAL BLAZER",
+    img: uniformMain,
+    thumbs: [uniformThumb1, uniformThumb2, uniformThumb3],
     note: "Workwear Solution",
-    spec1: "65% Polyester | 35% Cotton Blend",
-    spec2: "Fit : Comfort Fit",
-    desc: "Heavy-duty corporate and industrial uniforms designed to withstand rigorous daily wear. Tailored for comfort, ease of movement, and professional styling, with options for custom corporate embroidery.",
+    spec1: "100% Polyester",
+    spec2: "Fit : Regular Fit",
+    desc: "A timeless formal blazer crafted for a sophisticated and professional appearance. Designed with premium fabric, precise tailoring, and lasting comfort, making it ideal for business wear, corporate uniforms, and OEM/ODM manufacturing.",
     characteristics: [
-      "Stain Resistant",
-      "Tear Resistant",
-      "Industrial Wash Safe",
-      "Wrinkle Free",
-      "Embroidery Ready",
+      "Premium Fabric",
+      "Wrinkle Resistant",
+      "Durable",
+      "Soft Touch",
+      "Neat Stitching",
     ],
   },
 ];
@@ -175,13 +195,9 @@ function Product() {
             {/* Primary Display: MAN BLAZER.png dimensions (459px x 649px) */}
             <div className="bg-white border border-border shadow-2xl rounded-sm overflow-hidden w-full max-w-[459px] aspect-[459/649] flex items-center justify-center p-2 filter drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)]">
               <img
-                src={current.img}
+                src={selectedThumb === 0 ? current.img : current.thumbs[selectedThumb - 1]}
                 alt={`${current.name} product`}
-                className={`w-full h-full object-contain transition-all duration-500 transform ${
-                  selectedThumb === 0 ? "scale-100" : ""
-                } ${selectedThumb === 1 ? "scale-[2.2] object-top translate-y-12" : ""} ${
-                  selectedThumb === 2 ? "scale-[2.8] object-center" : ""
-                } ${selectedThumb === 3 ? "scale-[1.8] object-bottom -translate-y-8" : ""}`}
+                className="w-full h-full object-contain transition-all duration-300"
               />
             </div>
 
@@ -194,7 +210,7 @@ function Product() {
                 }`}
                 aria-label="View collar detail"
               >
-                <img src={current.img} alt="Collar view thumb" className="w-full h-full object-cover object-top scale-[2.2] translate-y-2" />
+                <img src={current.thumbs[0]} alt="Collar view thumb" className="w-full h-full object-cover" />
               </button>
 
               <button
@@ -204,7 +220,7 @@ function Product() {
                 }`}
                 aria-label="View fabric detail"
               >
-                <img src={current.img} alt="Fabric view thumb" className="w-full h-full object-cover object-center scale-[2.8]" />
+                <img src={current.thumbs[1]} alt="Fabric view thumb" className="w-full h-full object-cover" />
               </button>
 
               <button
@@ -214,7 +230,7 @@ function Product() {
                 }`}
                 aria-label="View stitching detail"
               >
-                <img src={current.img} alt="Stitching view thumb" className="w-full h-full object-cover object-bottom scale-[1.8] -translate-y-2" />
+                <img src={current.thumbs[2]} alt="Stitching view thumb" className="w-full h-full object-cover" />
               </button>
             </div>
           </div>
